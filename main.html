@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Copywriter B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f4f1;
+    --bg3: #eeece8;
+    --text: #0f0f0f;
+    --muted: #8a8880;
+    --accent: #1a1a1a;
+    --accent2: #ff6b35;
+    --border: rgba(15,15,15,0.1);
+    --font-head: 'Manrope', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 3rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 0;
+    width: 40%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(15,15,15,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .hero-headline {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    font-family: var(--font-head);
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .hero-right {
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text);
+    opacity: 0.8;
+    max-width: 38ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--bg);
+    padding: 1.25rem 1rem;
+  }
+
+  .stat-num {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* SOBRE */
+  .sobre {
+    padding: 6rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .sobre-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .sobre-text strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .sobre-text p + p { margin-top: 1.25rem; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* CASES */
+  .cases {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cases-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .case-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.25s;
+  }
+
+  .case-card:hover { background: var(--bg2); }
+
+  .case-client {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .case-title {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .case-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+
+  .case-metrics {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .metric { }
+
+  .metric-num {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .case-card.accent-card {
+    background: #0f0f0f;
+    color: #f0ede6;
+  }
+
+  .case-card.accent-card .case-client { color: rgba(240,237,230,0.45); }
+  .case-card.accent-card .case-title { color: #f0ede6; }
+  .case-card.accent-card .case-desc { color: rgba(240,237,230,0.55); }
+  .case-card.accent-card .metric-num { color: #f0ede6; }
+  .case-card.accent-card .metric-label { color: rgba(240,237,230,0.45); }
+  .case-card.accent-card:hover { background: #1a1a1a; }
+
+  /* CANAIS */
+  .canais {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .canais-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .canal-item {
+    background: var(--bg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .canal-item:hover { background: var(--bg2); }
+
+  .canal-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .canal-name {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .canal-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* CLIENTES */
+  .clientes {
+    padding: 5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .clientes-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+
+  .clientes-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .cliente-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 1rem 2.5rem;
+    transition: color 0.2s;
+    border-right: 1px solid var(--border);
+  }
+
+  .cliente-name:last-child { border-right: none; }
+  .cliente-name:hover { color: var(--text); }
+
+  /* CONTATO */
+  .contato {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contato-headline {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .contato-headline span {
+    color: var(--muted);
+  }
+
+  .contato-right { }
+
+  .contato-text {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: #0f0f0f;
+    color: #ffffff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: #1a1a1a;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--border);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-left: 1rem;
+  }
+
+  .btn-outline:hover {
+    background: var(--bg2);
+    border-color: var(--text);
+    box-shadow: 4px 4px 0 var(--border);
+  }
+
+  /* BIBLIOTECA */
+  .biblioteca {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bib-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    margin-top: 3rem;
+  }
+
+  .bib-card {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .bib-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .bib-card.tall {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+
+  .bib-inner {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bib-card.tall .bib-inner { aspect-ratio: unset; height: 100%; }
+
+  .bib-tag {
+    font-family: var(--font-head);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    align-self: flex-start;
+    margin-bottom: auto;
+  }
+
+  .bib-bottom { }
+
+  .bib-headline {
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+
+  .bib-sub {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .bib-client {
+    font-size: 0.7rem;
+    font-family: var(--font-head);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .theme-dark { background: #111111; }
+  .theme-dark .bib-tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+  .theme-dark .bib-headline { color: #f0ede6; font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+  .theme-dark .bib-sub { color: rgba(240,237,230,0.5); }
+  .theme-dark .bib-client { color: rgba(240,237,230,0.35); }
+
+  .theme-red { background: #B83232; }
+  .theme-red .bib-tag { background: rgba(255,255,255,0.12); color: #fff; }
+  .theme-red .bib-headline { color: #fff; font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
+  .theme-red .bib-sub { color: rgba(255,255,255,0.6); }
+  .theme-red .bib-client { color: rgba(255,255,255,0.4); }
+
+  .theme-cream { background: #F0EBE0; }
+  .theme-cream .bib-tag { background: rgba(15,15,15,0.07); color: rgba(15,15,15,0.55); }
+  .theme-cream .bib-headline { color: #111; font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.1; }
+  .theme-cream .bib-headline mark { background: #F4A49A; color: #111; padding: 0 0.12em; border-radius: 2px; font-style: normal; }
+  .theme-cream .bib-sub { color: rgba(15,15,15,0.5); }
+  .theme-cream .bib-client { color: rgba(15,15,15,0.38); }
+
+  .theme-blue { background: #1845C4; }
+  .theme-blue .bib-tag { background: rgba(255,255,255,0.12); color: #fff; }
+  .theme-blue .bib-headline { color: #fff; font-size: clamp(1.2rem, 2vw, 1.65rem); }
+  .theme-blue .bib-headline em { color: #F9E04B; font-style: normal; }
+  .theme-blue .bib-sub { color: rgba(255,255,255,0.6); }
+  .theme-blue .bib-client { color: rgba(255,255,255,0.4); }
+
+  .theme-white { background: #ffffff; border: 1px solid var(--border); }
+  .theme-white .bib-tag { background: #f0f0f0; color: #666; }
+  .theme-white .bib-headline { color: #111; font-size: clamp(1.2rem, 2vw, 1.65rem); }
+  .theme-white .bib-headline strong { color: #B83232; }
+  .theme-white .bib-sub { color: #777; }
+  .theme-white .bib-client { color: #bbb; }
+
+  @media (max-width: 768px) {
+    .bib-grid { grid-template-columns: 1fr; }
+    .bib-card.tall { grid-row: auto; grid-column: auto; }
+    .bib-card.tall .bib-inner { min-height: 300px; }
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-back-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-back-top:hover { color: var(--text); }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .sobre, .contato { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .cases, .canais, .clientes { padding: 4rem 1.5rem; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .canais-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .clientes-list { gap: 0.5rem; }
+    .cliente-name { border-right: none; font-size: 0.9rem; padding: 0.5rem 1rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Seu Nome</a>
+  <ul class="nav-links">
+    <li><a href="#biblioteca">Biblioteca</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left reveal">
+    <p class="hero-label">Copywriter B2B · Performance</p>
+    <h1 class="hero-headline">
+      Copy<br>
+      <em>que move</em><br>
+      pipeline.
+    </h1>
+  </div>
+  <div class="hero-right reveal">
+    <p class="hero-desc">
+      Criativos de performance para LinkedIn Ads, Meta Ads e Google Ads. Scripts de vídeo. Copy calibrado por nível de consciência — de L1 a L5.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">41%</span>
+        <span class="stat-label">Redução no lead time</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">R$10M+</span>
+        <span class="stat-label">Saving validado</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7+</span>
+        <span class="stat-label">Clientes ativos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="reveal">
+    <p class="section-label">01 — Sobre</p>
+  </div>
+  <div class="reveal">
+    <p class="sobre-text">
+      <strong>Copy de performance não é sobre escrever bem.</strong> É sobre entender onde o comprador está na jornada e mover uma alavanca específica no momento certo.
+    </p>
+    <p class="sobre-text">
+      Trabalho com empresas B2B que precisam transformar produto complexo em anúncio que para o scroll — e depois converte. Meu framework parte dos <strong>níveis de consciência de Eugene Schwartz</strong>, adaptado para mídia paga moderna.
+    </p>
+    <div class="tags">
+      <span class="tag">LinkedIn Ads</span>
+      <span class="tag">Meta Ads</span>
+      <span class="tag">Google Ads</span>
+      <span class="tag">Scripts de vídeo</span>
+      <span class="tag">Landing pages</span>
+      <span class="tag">InMail</span>
+      <span class="tag">Thought leadership</span>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="biblioteca" id="biblioteca">
+  <div class="cases-header reveal">
+    <h2 class="section-title">Biblioteca</h2>
+    <p class="section-label">02 — Criativos</p>
+  </div>
+  <div class="bib-grid">
+
+    <!-- card 1: dark, AEVO -->
+    <div class="bib-card theme-dark reveal">
+      <div class="bib-inner">
+        <span class="bib-tag">LinkedIn Ads · L2</span>
+        <div class="bib-bottom">
+          <p class="bib-headline">Melhoria contínua<br>sem achismo.</p>
+          <p class="bib-sub">41% menos lead time. R$10,3M de saving validado. O case da Hypera com AEVO.</p>
+          <span class="bib-client">AEVO · Melhoria Contínua</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- card 2: red, V360 -->
+    <div class="bib-card theme-red reveal">
+      <div class="bib-inner">
+        <span class="bib-tag">Script de Vídeo · L3</span>
+        <div class="bib-bottom">
+          <p class="bib-headline">Conformidade fiscal<br>não é risco.<br>É vantagem.</p>
+          <p class="bib-sub">Script evergreen para C-level. Sem dependência de data de evento.</p>
+          <span class="bib-client">V360 · Tax Technology</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- card 3: cream tall, Birdie -->
+    <div class="bib-card theme-cream tall reveal">
+      <div class="bib-inner">
+        <span class="bib-tag">LinkedIn Ads · L3</span>
+        <div class="bib-bottom">
+          <p class="bib-headline">A voz do cliente <mark>não deveria</mark> ficar presa num dashboard.</p>
+          <p class="bib-sub">Copy de performance com precisão de dado e testimonial nomeado — o padrão que consistentemente supera copy genérico em CTR.</p>
+          <span class="bib-client">Birdie · CX Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- card 4: blue, Mitra -->
+    <div class="bib-card theme-blue reveal">
+      <div class="bib-inner">
+        <span class="bib-tag">Meta Ads · L1</span>
+        <div class="bib-bottom">
+          <p class="bib-headline">FP&A não é só fechar o mês. É <em>antecipar</em> o próximo.</p>
+          <p class="bib-sub">5 criativos para CFO, Controladoria e FP&A — baseados em transcrição real.</p>
+          <span class="bib-client">Mitra · Planejamento com IA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- card 5: white, DOC -->
+    <div class="bib-card theme-white reveal">
+      <div class="bib-inner">
+        <span class="bib-tag">Thought Leadership</span>
+        <div class="bib-bottom">
+          <p class="bib-headline">Precificação sem <strong>inteligência de mercado</strong> é chute com planilha.</p>
+          <p class="bib-sub">Posts LinkedIn dentro dos pilares RGM, Pricing e Política Comercial — com fontes verificáveis.</p>
+          <span class="bib-client">DOC Consulting · RGM & Pricing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CANAIS -->
+<section class="cases" id="cases">
+  <div class="cases-header reveal">
+    <h2 class="section-title">Cases</h2>
+    <p class="section-label">03 — Resultados</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card accent-card reveal">
+      <p class="case-client">AEVO · Inovação & Melhoria Contínua</p>
+      <h3 class="case-title">LinkedIn Ads para o case Hypera</h3>
+      <p class="case-desc">
+        Estrutura H1/H2 + legendas + CTAs para campanha de prova social com dados validados. Copy calibrado para L2/L3.
+      </p>
+      <div class="case-metrics">
+        <div class="metric">
+          <span class="metric-num">41%</span>
+          <span class="metric-label">↓ Lead time</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">60%</span>
+          <span class="metric-label">↓ Taxa rejeição</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">R$10,3M</span>
+          <span class="metric-label">Saving gerado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <p class="case-client">Birdie · CX Analytics</p>
+      <h3 class="case-title">Performance criativa LinkedIn Ads</h3>
+      <p class="case-desc">
+        Análise de CTR por padrão de copy. Produção de novos criativos com testimoniais nomeados e métricas específicas — padrão que superou copy genérico consistentemente.
+      </p>
+      <div class="case-metrics">
+        <div class="metric">
+          <span class="metric-num">+CTR</span>
+          <span class="metric-label">vs. copy genérico</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">4</span>
+          <span class="metric-label">Empresas citadas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <p class="case-client">V360 · Tax Technology</p>
+      <h3 class="case-title">Scripts de vídeo evergreen</h3>
+      <p class="case-desc">
+        Adaptação de CTAs de evento ao vivo para anúncios evergreen. Scripts para Helton Delvaux (Usiminas) e Izaias Miguel — manutenção de autoridade sem dependência de data.
+      </p>
+      <div class="case-metrics">
+        <div class="metric">
+          <span class="metric-num">2</span>
+          <span class="metric-label">C-levels atendidos</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">L3→L4</span>
+          <span class="metric-label">Nível de consciência</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <p class="case-client">Mitra · FP&A</p>
+      <h3 class="case-title">Meta Ads para finanças B2B</h3>
+      <p class="case-desc">
+        5 anúncios L1 para Meta, targeting FP&A, Controladoria e CFO. Baseados em transcrição de sessão ao vivo. Copy com contraste manual vs. IA para validação de abordagem.
+      </p>
+      <div class="case-metrics">
+        <div class="metric">
+          <span class="metric-num">5</span>
+          <span class="metric-label">Criativos produzidos</span>
+        </div>
+        <div class="metric">
+          <span class="metric-num">3</span>
+          <span class="metric-label">Personas distintas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANAIS -->
+<section class="canais" id="canais">
+  <div class="cases-header reveal">
+    <h2 class="section-title">Canais & Formatos</h2>
+    <p class="section-label">03 — Especialidades</p>
+  </div>
+  <div class="canais-grid">
+    <div class="canal-item reveal">
+      <span class="canal-icon">💼</span>
+      <p class="canal-name">LinkedIn Ads</p>
+      <p class="canal-desc">Single Image, Sponsored Message, Thought Leadership, Document Ads</p>
+    </div>
+    <div class="canal-item reveal">
+      <span class="canal-icon">📱</span>
+      <p class="canal-name">Meta Ads</p>
+      <p class="canal-desc">Feed, Stories, Reels — copy para awareness e demanda capture B2B</p>
+    </div>
+    <div class="canal-item reveal">
+      <span class="canal-icon">🔍</span>
+      <p class="canal-name">Google Ads</p>
+      <p class="canal-desc">RSA, headlines, descrições — análise de gaps semânticos e expansão de cobertura</p>
+    </div>
+    <div class="canal-item reveal">
+      <span class="canal-icon">🎬</span>
+      <p class="canal-name">Scripts de Vídeo</p>
+      <p class="canal-desc">Hooks, estrutura narrativa, CTAs — LinkedIn Video e YouTube Ads</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="clientes">
+  <p class="clientes-label reveal">Empresas atendidas</p>
+  <div class="clientes-list">
+    <span class="cliente-name">AEVO</span>
+    <span class="cliente-name">V360</span>
+    <span class="cliente-name">Birdie</span>
+    <span class="cliente-name">Mitra</span>
+    <span class="cliente-name">DGEN</span>
+    <span class="cliente-name">DOC Consulting</span>
+    <span class="cliente-name">Bravium</span>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="reveal">
+    <h2 class="contato-headline">
+      Vamos<br>
+      <span>trabalhar</span><br>
+      juntos?
+    </h2>
+  </div>
+  <div class="contato-right reveal">
+    <p class="contato-text">
+      Levo projetos por demanda ou retainer. Prefiro começar com um briefing rápido para entender onde o copy está travando o funil.
+    </p>
+    <div>
+      <a href="mailto:seuemail@email.com" class="btn">
+        Falar por e-mail →
+      </a>
+      <a href="https://linkedin.com/in/seuperfil" class="btn btn-outline" target="_blank">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">© 2026 · Copywriter B2B · Performance Marketing</p>
+  <a href="#" class="footer-back-top">↑ Voltar ao topo</a>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 200);
+    });
+  });
+</script>
+</body>
+</html>
